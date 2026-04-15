@@ -15,13 +15,38 @@ from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.options import Options
 from selenium.common.exceptions import WebDriverException
-
+import choice from random
 # --- Color Definitions ---
 GREEN = "\033[92m"
 YELLOW = "\033[93m"
 RED = "\033[91m"
 BOLD = "\033[1m"
 END = "\033[0m"
+
+## --- Multiple Feedback texts ---
+feedback_text_arr = [
+    "The course delivery was excellent and the faculty was very helpful in resolving doubts.",
+    "The sessions were well-structured and the instructor explained every concept clearly.",
+    "The teaching quality was very good, and all my questions were answered patiently.",
+    "The faculty made complex topics easy to understand with practical examples.",
+    "The course content was informative and the instructor was highly supportive throughout.",
+    "The classes were engaging and the faculty ensured everyone could follow along easily.",
+    "The instructor demonstrated strong subject knowledge and clarified doubts effectively.",
+    "The learning experience was smooth, and the faculty provided excellent guidance.",
+    "The course was organized very well, and the trainer was approachable and knowledgeable.",
+    "The faculty maintained a clear pace in teaching and addressed concerns promptly.",
+    "The explanations were detailed and easy to grasp, making the course very useful.",
+    "The instructor was attentive and made sure all students understood the material.",
+    "The course was highly interactive and the faculty encouraged active participation.",
+    "The trainer explained concepts in a simple manner and was always ready to help.",
+    "The faculty created a positive learning environment and resolved doubts efficiently.",
+    "The course materials were clear and the instructor delivered the lessons effectively.",
+    "The sessions were insightful and the faculty provided strong academic support.",
+    "The teaching approach was practical and the instructor handled queries very well.",
+    "The faculty was professional, knowledgeable, and very supportive during the course.",
+    "The overall course experience was excellent, with clear instruction and timely doubt resolution."
+
+]
 
 class VITFeedbackBot:
     def __init__(self):
@@ -71,8 +96,7 @@ class VITFeedbackBot:
 
             # 2. Handle Feedback Textareas
             textareas = self.driver.find_elements(By.TAG_NAME, "textarea")
-            feedback_text = "The course delivery was excellent and the faculty was very helpful in resolving doubts."
-            
+            feedback_text = choice(feedback_text_arr) 
             if textareas:
                 print(f"{GREEN}[+]{END} Writing qualitative feedback...")
                 for area in textareas:
